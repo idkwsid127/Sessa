@@ -1,0 +1,18 @@
+<h1>Привычки</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Новая привычка">
+    <button type="submit">Добавить</button>
+</form>
+
+<ul>
+    {% for habit in habits %}
+        <li>
+            {{ habit.title }}
+            <a href="{% url 'delete' habit.id %}">удалить</a>
+        </li>
+    {% empty %}
+        <li>Пока пусто. как и мотивация иногда</li>
+    {% endfor %}
+</ul>
